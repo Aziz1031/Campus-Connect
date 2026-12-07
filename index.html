@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusConnect | School Portal</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mute:#5b6783;--line:#dde3f0;--brand:#2b4de0;--brand2:#1b2f9e;--ok:#1a8a5a;--err:#c62f3b;--side:#14213d;--sideink:#eaf0ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#171f35;--ink:#eaf0ff;--mute:#9aa7c7;--line:#2a3555;--brand:#6c86ff;--brand2:#4a63e0;--side:#0a0f1c;--ok:#4cc790;--err:#ff7a85;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#171f35;--ink:#eaf0ff;--mute:#9aa7c7;--line:#2a3555;--brand:#6c86ff;--brand2:#4a63e0;--side:#0a0f1c;--ok:#4cc790;--err:#ff7a85;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;min-height:100vh}
+.wrap{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.side{background:var(--side);color:var(--sideink);padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.logo{font-weight:700;font-size:20px;letter-spacing:.3px}
+.eyebrow{font-size:12px;letter-spacing:2px;opacity:.7;margin-bottom:12px}
+.side h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 14px;max-width:14em}
+.side p{opacity:.8;max-width:26em;margin:0}
+.side small{opacity:.6}
+.main{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.card{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+.card h2{margin:0 0 4px;font-size:24px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:20px}
+.tabs button{border:0;background:none;padding:9px;border-radius:8px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.btn{width:100%;margin-top:20px;padding:12px;border:0;border-radius:10px;background:var(--brand);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:none;color:var(--brand);margin-top:8px}
+.msg{min-height:20px;font-size:13px;margin-top:12px}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.foot{font-size:12px;color:var(--mute);text-align:center;margin-top:18px}
+.otp{display:flex;gap:8px;justify-content:space-between}
+.otp input{text-align:center;font-size:20px;font-weight:700;padding:12px 0}
+.demo{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+.demo b{letter-spacing:3px;color:var(--brand)}
+.hidden{display:none!important}
+.dash{max-width:900px;margin:0 auto;padding:28px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.top .btn{width:auto;margin:0;padding:9px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{margin:0 0 12px;font-size:16px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.row:first-of-type{border-top:0}.row span:last-child{color:var(--mute);text-align:right}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;color:var(--brand);text-transform:capitalize}
+.pwrow{position:relative}.pwrow input{padding-right:64px}.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--brand);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.meter{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;width:0;transition:.2s}
+.lnk{background:none;border:0;color:var(--brand);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0;margin-top:10px}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font:inherit}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.side{padding:24px;gap:20px}.side h1{font-size:26px}.card{padding:24px}}
+</style>
+</head>
+<body>
+
+<div id="auth" class="wrap">
+  <section class="side">
+    <div class="logo">◈ CampusConnect</div>
+    <div>
+      <div class="eyebrow">LEARNING STARTS HERE</div>
+      <h1>Welcome to a smarter school experience.</h1>
+      <p>One secure sign-in for the people who make our school community.</p>
+    </div>
+    <small>Secure access · Simple experience</small>
+  </section>
+  <main class="main">
+    <div class="card">
+      <!-- Step 1: credentials -->
+      <div id="stepCreds">
+        <div class="eyebrow" style="color:var(--mute);margin:0 0 6px;font-size:11px;letter-spacing:2px">CAMPUSCONNECT PORTAL</div>
+        <h2 id="title">Welcome back</h2>
+        <p class="sub" id="subtitle">Access your school account securely.</p>
+        <div class="tabs" role="tablist">
+          <button id="tabIn" class="on" type="button">Sign in</button>
+          <button id="tabUp" type="button">Register</button>
+        </div>
+        <div id="regOnly" class="hidden">
+          <label for="name">Full name</label>
+          <input id="name" autocomplete="name" placeholder="Ama Mensah">
+          <label for="role">I am a</label>
+          <select id="role"><option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent</option><option value="admin">Administrator</option></select>
+        </div>
+        <label for="email">School email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="you@yourschool.edu">
+        <label for="pw">Password</label>
+        <div class="pwrow"><input id="pw" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" class="eye" id="eye">Show</button></div>
+        <div class="meter hidden" id="meter"><i id="bar"></i></div>
+        <button type="button" class="lnk" id="forgot">Forgot password?</button>
+        <div id="regOnly2" class="hidden">
+          <label for="pw2">Confirm password</label>
+          <input id="pw2" type="password" autocomplete="new-password">
+        </div>
+        <button class="btn" id="go" type="button">Continue securely</button>
+        <div class="msg" id="msg" role="alert"></div>
+        <div class="foot">🔒 Password + one-time email verification<br>Need help? Contact your school administrator.</div>
+      </div>
+
+      <!-- Step 2: OTP -->
+      <div id="stepOtp" class="hidden">
+        <h2>Check your email</h2>
+        <p class="sub" id="otpSub">Enter the 6-digit code we sent.</p>
+        <div class="otp" id="otp"></div>
+        <div class="demo">Demo mode: no email is sent. Your code is <b id="demoCode"></b></div>
+        <button class="btn" id="verify" type="button">Verify and sign in</button>
+        <button class="btn ghost" id="resend" type="button">Resend code</button>
+        <button class="btn ghost" id="back" type="button">← Back</button>
+        <div class="msg" id="msg2" role="alert"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="app" class="hidden">
+  <div class="dash">
+    <div class="top">
+      <div>
+        <div class="logo">◈ CampusConnect</div>
+        <h2 style="margin:6px 0 0" id="hello"></h2>
+        <span class="pill" id="roleTag"></span>
+      </div>
+      <div style="display:flex;gap:8px"><button class="theme" id="theme" type="button">Theme</button><button class="btn" id="out" type="button">Sign out</button></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><h3>Today's timetable</h3>
+        <div class="row"><span>08:00 Mathematics</span><span>Room 12</span></div>
+        <div class="row"><span>09:30 English</span><span>Room 4</span></div>
+        <div class="row"><span>11:00 Integrated Science</span><span>Lab 2</span></div>
+        <div class="row"><span>13:00 ICT</span><span>Computer Lab</span></div>
+      </div>
+      <div class="panel"><h3>Announcements</h3>
+        <div class="row"><span>Mid-term exams begin Monday</span><span>Admin</span></div>
+        <div class="row"><span>Inter-house sports on Friday</span><span>Sports</span></div>
+        <div class="row"><span>Library books due this week</span><span>Library</span></div>
+      </div>
+      <div class="panel" id="rolePanel"></div>
+      <div class="panel"><h3>Account security</h3>
+        <div class="row"><span>Email</span><span id="acctEmail"></span></div>
+        <div class="row"><span>Verification</span><span>Password + email code</span></div>
+        <div class="row"><span>Last sign-in</span><span id="last"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let mode='in',pending=null,code='',otpTries=0,cool=0,idle=null;
+function lockLeft(){const l=store.get('cc_lock',{n:0,until:0});return Math.max(0,Math.ceil((l.until-Date.now())/1000))}
+function fails(){const l=store.get('cc_lock',{n:0,until:0});l.n=(l.n||0)+1;if(l.n>=5){l.until=Date.now()+60000;l.n=0}store.set('cc_lock',l)}
+function score(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return Math.min(4,Math.max(0,s-1))}
+function startCool(){cool=30;clearInterval(startCool.t);const b=$('resend');b.disabled=true;b.textContent='Resend code (30s)';startCool.t=setInterval(()=>{cool--;b.textContent=cool>0?'Resend code ('+cool+'s)':'Resend code';if(cool<=0){clearInterval(startCool.t);b.disabled=false}},1000)}
+function resetIdle(){clearTimeout(idle);if(store.get('cc_session',null))idle=setTimeout(()=>{if(!store.get('cc_session',null))return;store.set('cc_session',null);showApp();setMode('in');say($('msg'),'You were signed out after 15 minutes of inactivity.','ok')},15*60*1000)}
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+async function hash(pw,salt){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+pw));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function setMode(m){
+  mode=m;$('tabIn').classList.toggle('on',m==='in');$('tabUp').classList.toggle('on',m==='up');
+  $('regOnly').classList.toggle('hidden',m!=='up');$('regOnly2').classList.toggle('hidden',m==='in');$('meter').classList.toggle('hidden',m==='in');$('forgot').classList.toggle('hidden',m!=='in');
+  $('title').textContent={in:'Welcome back',up:'Create your account',reset:'Reset your password'}[m];$('go').textContent=m==='reset'?'Send reset code':'Continue securely';
+  $('subtitle').textContent={in:'Access your school account securely.',up:'Register with your school email.',reset:'Enter your email and choose a new password.'}[m];
+  $('pw').autocomplete=m==='in'?'current-password':'new-password';
+  $('msg').textContent='';
+}
+$('tabIn').onclick=()=>setMode('in');$('tabUp').onclick=()=>setMode('up');
+function say(el,t,c){el.textContent=t;el.className='msg '+(c||'err')}
+
+// OTP boxes
+const boxes=[];
+for(let i=0;i<6;i++){
+  const inp=document.createElement('input');inp.inputMode='numeric';inp.maxLength=1;inp.setAttribute('aria-label','Digit '+(i+1));
+  inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'');if(inp.value&&i<5)boxes[i+1].focus()};
+  inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&i>0)boxes[i-1].focus();if(e.key==='Enter')$('verify').click()};
+  inp.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(t){e.preventDefault();t.split('').forEach((c,j)=>boxes[j].value=c);boxes[Math.min(t.length,5)].focus()}};
+  boxes.push(inp);$('otp').appendChild(inp);
+}
+function sendCode(){
+  code=String(Math.floor(100000+Math.random()*900000));
+  pending.expires=Date.now()+5*60*1000;
+  $('demoCode').textContent=code;otpTries=0;startCool();boxes.forEach(b=>b.value='');boxes[0].focus();
+}
+
+$('go').onclick=async()=>{
+  const email=$('email').value.trim().toLowerCase(),pw=$('pw').value,users=store.get('cc_users',{});
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return say($('msg'),'Enter a valid school email.');
+  const lk=lockLeft();if(mode==='in'&&lk)return say($('msg'),'Too many attempts. Try again in '+lk+'s.');
+  if(pw.length<8)return say($('msg'),'Password must be at least 8 characters.');
+  if(mode!=='in'&&score(pw)<2)return say($('msg'),'Choose a stronger password: mix upper and lower case, numbers or symbols.');
+  if(mode==='up'){
+    const name=$('name').value.trim();
+    if(!name)return say($('msg'),'Please enter your full name.');
+    if(pw!==$('pw2').value)return say($('msg'),'Passwords do not match.');
+    if(users[email])return say($('msg'),'An account with this email already exists. Sign in instead.');
+    const salt=crypto.getRandomValues(new Uint32Array(2)).join('');
+    pending={email,name,role:$('role').value,salt,h:await hash(pw,salt),isNew:true};
+  }else{
+    const u=users[email];
+    if(mode==='reset'){if(!u)return say($('msg'),'No account found for that email.');if(pw!==$('pw2').value)return say($('msg'),'Passwords do not match.');pending={email,isNew:false,reset:true,h:await hash(pw,u.salt)}}else if(!u||u.h!==await hash(pw,u.salt)){fails();return say($('msg'),'Incorrect email or password.')}
+    if(mode!=='reset')pending={email,isNew:false};
+  }
+  $('stepCreds').classList.add('hidden');$('stepOtp').classList.remove('hidden');
+  $('otpSub').textContent='Enter the 6-digit code for '+email+'.';
+  $('msg2').textContent='';sendCode();
+};
+$('resend').onclick=()=>{sendCode();say($('msg2'),'New code generated.','ok')};
+$('back').onclick=()=>{pending=null;$('stepOtp').classList.add('hidden');$('stepCreds').classList.remove('hidden')};
+$('verify').onclick=()=>{
+  const entered=boxes.map(b=>b.value).join('');
+  if(Date.now()>pending.expires)return say($('msg2'),'Code expired. Request a new one.');
+  if(entered!==code){if(++otpTries>=5){$('back').click();setMode('in');return say($('msg'),'Too many wrong codes. Please start again.')}return say($('msg2'),'That code is not correct. '+(5-otpTries)+' tries left.')}
+  const users=store.get('cc_users',{});
+  if(pending.isNew)users[pending.email]={name:pending.name,role:pending.role,salt:pending.salt,h:pending.h};
+  if(pending.reset)users[pending.email].h=pending.h;
+  users[pending.email].last=new Date().toISOString();
+  store.set('cc_users',users);store.set('cc_session',pending.email);
+  pending=null;showApp();
+};
+function showApp(){
+  const email=store.get('cc_session',null),u=store.get('cc_users',{})[email];
+  if(!u){$('auth').classList.remove('hidden');$('app').classList.add('hidden');return}
+  $('hello').textContent='Hello, '+u.name.split(' ')[0];
+  $('roleTag').textContent=u.role;$('acctEmail').textContent=email;
+  $('last').textContent=new Date(u.last).toLocaleString();
+  const all=store.get('cc_users',{}),D={student:['My grades',[['Mathematics','B+'],['English','A-'],['Science','B']]],teacher:['My classes',[['JHS 2A','32 students'],['JHS 3B','29 students'],['Marking pending','14 scripts']]],parent:['My children',[['Kofi · JHS 1','Attendance 96%'],['Fees due','Friday'],['PTA meeting','Sat 10:00']]],admin:['Registered users ('+Object.keys(all).length+')',Object.values(all).map(v=>[v.name,v.role])]},p=$('rolePanel');
+  p.textContent='';const h=document.createElement('h3');h.textContent=D[u.role][0];p.appendChild(h);
+  D[u.role][1].forEach(r=>{const d=document.createElement('div');d.className='row';r.forEach(t=>{const s=document.createElement('span');s.textContent=t;d.appendChild(s)});p.appendChild(d)});
+  resetIdle();
+  $('auth').classList.add('hidden');$('app').classList.remove('hidden');
+}
+$('out').onclick=()=>{store.set('cc_session',null);clearTimeout(idle);['pw','pw2'].forEach(i=>$(i).value='');$('stepOtp').classList.add('hidden');$('stepCreds').classList.remove('hidden');showApp();setMode('in')};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('pw').oninput=()=>{const v=$('pw').value,s=score(v),c=['#c62f3b','#e08a00','#c9b400','#1a8a5a','#1a8a5a'];$('bar').style.width=v?(s+1)*20+'%':'0';$('bar').style.background=c[s]};
+$('eye').onclick=()=>{const t=$('pw').type==='password';$('pw').type=t?'text':'password';$('eye').textContent=t?'Hide':'Show'};
+$('forgot').onclick=()=>setMode('reset');
+$('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+['click','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(store.get('cc_session',null))resetIdle()}));
+showApp();
+</script>
+</body>
+</html>
